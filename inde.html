@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Beni Ne Kadar Tanıyorsun?</title>
+</head>
+<body style="font-family: Arial; text-align: center;">
+
+<h1>Beni Ne Kadar Tanıyorsun? 😎</h1>
+
+<form id="quiz">
+
+    <p>1. favori aktivitem?</p>
+    <input type="radio" name="q1" value="a"> valorant<br>
+    <input type="radio" name="q1" value="b"> basketbol<br>
+    <input type="radio" name="q1" value="c"> video<br>
+
+    <p>2. favori animem?</p>
+    <input type="radio" name="q2" value="a"> jujutsu kaisen<br>
+    <input type="radio" name="q2" value="b"> blue lock<br>
+    <input type="radio" name="q2" value="c"> solo levening<br>
+
+    <p>3. favori dizim?</p>
+    <input type="radio" name="q3" value="a"> dexter<br>
+    <input type="radio" name="q3" value="b"> breaking bad<br>
+    <input type="radio" name="q3" value="c"> stranger things<br>
+
+    <br><br>
+    <button type="button" onclick="sonucuHesapla()">Sonucu Göster</button>
+
+</form>
+
+<h2 id="sonuc"></h2>
+
+<script>
+function sonucuHesapla() {
+    let puan = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+
+    if (!q1 || !q2 || !q3) {
+        alert("Tüm soruları cevapla!");
+        return;
+    }
+
+    // DOĞRU CEVAPLAR (kendine göre değiştirebilirsin)
+    if (q1.value === "a") puan++; // valorant
+    if (q2.value === "b") puan++; // blue lock
+    if (q3.value === "b") puan++; // breaking bad
+
+    document.getElementById("sonuc").innerText = "Sonuç: " + puan + "/3";
+}
+</script>
+
+</body>
+</html>
